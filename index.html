@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Sister 🎉</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background: radial-gradient(circle at top, #1b0033, #000); color:#fff; overflow-x:hidden;}
+
+/* COUNTDOWN */
+#countdown{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:6rem;
+  font-weight:bold;
+  color:#ff99ff;
+  text-shadow:0 0 25px #ff66ff,0 0 50px #ff33cc;
+  animation:pulse 1s infinite, bounce 1s infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.2);}}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-20px);}}
+
+/* TAP TO START OVERLAY */
+#tapOverlay{
+  display:none;
+  position:fixed;
+  top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.85);
+  color: #fff;
+  font-size:2rem;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  z-index:9999;
+  cursor:pointer;
+  flex-direction:column;
+  animation:fadeIn 1s;
+}
+@keyframes fadeIn{0%{opacity:0;}100%{opacity:1;}}
+
+/* MAIN PAGE */
+#main{display:none; text-align:center; padding:20px;}
+h1{font-family:'Pacifico',cursive; font-size:3rem; color:#ff9aff; text-shadow:0 0 20px #ff66ff; margin-bottom:20px;}
+
+/* CAKE */
+.cake{
+  margin:20px auto;
+  width:200px;
+  height:120px;
+  background:linear-gradient(#ff66cc,#ff3399);
+  border-radius:15px;
+  position:relative;
+  box-shadow:0 0 25px #ff66cc;
+  transition:0.5s;
+}
+.cake:hover{box-shadow:0 0 60px #ff99ff;}
+.cake::before{
+  content:'';
+  position:absolute;
+  top:-30px;
+  left:90px;
+  width:20px;
+  height:30px;
+  background:#fff;
+}
+.cake::after{
+  content:'🔥';
+  position:absolute;
+  top:-55px;
+  left:86px;
+  font-size:30px;
+  animation:flicker .5s infinite;
+}
+@keyframes flicker{0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+
+/* LETTER */
+.letter{
+  max-width:700px;
+  margin:40px auto;
+  padding:25px;
+  background:rgba(255,255,255,0.08);
+  border-radius:20px;
+  box-shadow:0 0 30px rgba(255,0,255,0.4);
+}
+.letter h2{color:#ffd1ff; margin-bottom:15px;}
+.letter p{font-size:1.1rem; color:#ffe6ff; line-height:1.7;}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  margin-top:40px;
+}
+.gallery img{
+  width:100%;
+  border-radius:20px;
+  box-shadow:0 0 25px rgba(255,0,255,0.6);
+  transition:.4s;
+}
+.gallery img:hover{
+  transform:scale(1.08) rotate(2deg);
+}
+
+/* BALLOONS */
+.balloon{
+  position:fixed;
+  bottom:-100px;
+  font-size:40px;
+  animation:float 10s linear infinite;
+}
+@keyframes float{0%{transform:translateY(0);}100%{transform:translateY(-120vh);}}
+
+/* SURPRISE BUTTON */
+#surpriseBtn{
+  margin:40px auto;
+  padding:15px 35px;
+  font-size:1.2rem;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(45deg,#ff4dd2,#ffb3ff);
+  color:#000;
+  cursor:pointer;
+  box-shadow:0 0 25px #ff66ff;
+}
+
+/* HEART & SPARKLE */
+.heart, .sparkle{
+  position:absolute;
+  pointer-events:none;
+  z-index:9999;
+}
+.heart{font-size:20px; color:#ff99ff; animation:floatHeart 2s linear infinite;}
+@keyframes floatHeart{
+  0%{transform:translateY(0) scale(0.5); opacity:0;}
+  50%{transform:translateY(-80px) scale(1); opacity:1;}
+  100%{transform:translateY(-160px) scale(0.5); opacity:0;}
+}
+.sparkle{
+  width:5px; height:5px; background:white; border-radius:50%;
+  opacity:0.8; animation:twinkle 1.5s infinite;
+}
+@keyframes twinkle{
+  0%,100%{opacity:0.2; transform:scale(1);}
+  50%{opacity:1; transform:scale(1.5);}
+}
+</style>
+</head>
+
+<body>
+<div id="countdown">10</div>
+<div id="tapOverlay">🌸 Tap anywhere to start the Birthday Surprise! 🌸</div>
+
+<div id="main">
+  <h1>🎉 Happy Birthday Diduu Jaan 🎉</h1>
+  <div class="cake"></div>
+  <div class="letter">
+    <h2>Meri Pyaari Behna ❤️</h2>
+    <p>
+      You are not just my sister, you are my best friend, my strength,
+      and my biggest blessing.
+      May your life be filled with happiness, love, and endless success.
+      I’m always proud of you 💫
+    </p>
+  </div>
+  <div class="gallery">
+    <img src="sis1.jpg">
+    <img src="sis2.jpg">
+    <img src="sis3.jpg">
+  </div>
+  <button id="surpriseBtn">🎁 Tap for Magical Surprise</button>
+</div>
+
+<audio id="song" src="song.mp3"></audio>
+
+<script>
+// Countdown
+let count=10;
+const cd=document.getElementById("countdown");
+const main=document.getElementById("main");
+const overlay=document.getElementById("tapOverlay");
+const song=document.getElementById("song");
+
+const timer=setInterval(()=>{
+  count--;
+  cd.innerText=count;
+  if(count===0){
+    clearInterval(timer);
+    cd.style.display="none";
+    overlay.style.display="flex";
+  }
+},1000);
+
+// Tap overlay
+overlay.addEventListener("click",()=>{
+  overlay.style.display="none";
+  main.style.display="block";
+  song.play();
+  launchHearts();
+  launchSparkles();
+});
+
+// Floating hearts
+function launchHearts(){
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerText="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.top=Math.random()*100+"vh";
+    h.style.fontSize=(15+Math.random()*25)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),3000);
+  },300);
+}
+
+// Sparkles
+function launchSparkles(){
+  setInterval(()=>{
+    const s=document.createElement("div");
+    s.className="sparkle";
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    s.style.width=(2+Math.random()*4)+"px";
+    s.style.height=s.style.width;
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1500);
+  },200);
+}
+
+// Surprise button
+document.getElementById("surpriseBtn").onclick=()=>{
+  window.open("surprise.html","_blank","width=500,height=600,resizable=no");
+};
+</script>
+</body>
+</html>
